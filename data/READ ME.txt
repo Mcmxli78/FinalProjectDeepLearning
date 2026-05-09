@@ -1,0 +1,7 @@
+The project uses the Hugging Face dataset:
+
+zeroshot/twitter-financial-news-sentiment
+
+The dataset is downloaded dynamically during execution inside train_models.py using the datasets library.
+
+No local dataset storage is required.
