@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+
+\usepackage[preprint]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\title{Comparative Study of LSTM, Transformer, and Multimodal Models for Detecting Uncertainty and Belief in Financial Text}
+
+\author{
+Adolf Aoun \\
+Lebanese American University \\
+Byblos, Lebanon \\
+\texttt{adolf.aoun@lau.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Financial Natural Language Processing (NLP) systems traditionally focus on sentiment analysis tasks such as positive, negative, and neutral classification. However, financial language often contains deeper epistemic signals related to certainty, belief, speculation, and uncertainty. In this project, we study the task of detecting epistemic stance in financial text using three deep learning architectures: a Long Short-Term Memory network (LSTM), a transformer encoder model, and a multimodal late-fusion model. 
+
+The experiments use a large-scale financial text dataset derived from the Twitter Financial News Sentiment dataset containing approximately 9,540 financial sentences. Since no publicly available financial epistemic dataset exists at large scale, weak supervision was used to generate labels through linguistic epistemic cues. The models classify financial text into three categories: factual, belief-based, and uncertain statements.
+
+The transformer model achieved the strongest overall performance with 0.9376 accuracy and 0.8349 macro-F1. The LSTM achieved 0.9219 accuracy and 0.8215 macro-F1, while the multimodal late-fusion model achieved 0.9298 accuracy and 0.8054 macro-F1. The results demonstrate that transformer-based architectures provide the best contextual understanding for epistemic classification in financial language.
+\end{abstract}
+
+\section{Introduction}
+
+Financial language contains more than simple sentiment polarity. Financial statements often include speculation, prediction, assumptions, risk, confidence, and uncertainty. For example, the sentence:
+
+\begin{quote}
+``Analysts believe the company may recover next quarter.''
+\end{quote}
+
+contains both belief and uncertainty signals rather than purely positive or negative sentiment.
+
+Traditional financial sentiment analysis systems generally classify statements into positive, negative, or neutral categories. However, such approaches do not capture how strongly information is asserted or whether it is presented as factual, speculative, or opinion-based.
+
+This project studies epistemic stance detection in financial text using deep learning methods. The task is formulated as a three-class classification problem:
+
+\begin{itemize}
+    \item \textbf{Factual}: information presented as established or confirmed.
+    \item \textbf{Belief}: opinion, assumption, expectation, or subjective judgment.
+    \item \textbf{Uncertain}: speculation, possibility, doubt, or risk.
+\end{itemize}
+
+The project compares three architectures:
+
+\begin{itemize}
+    \item LSTM text classifier
+    \item Transformer encoder classifier
+    \item Multimodal late-fusion model
+\end{itemize}
+
+The goal is to evaluate which architecture best captures nuanced epistemic meaning in financial language.
+
+The main contributions of this project are:
+
+\begin{itemize}
+    \item Construction of a large-scale weakly supervised financial epistemic dataset.
+    \item Comparison of LSTM, transformer, and multimodal architectures.
+    \item Evaluation using accuracy and macro-F1.
+    \item Analysis of how contextual models handle financial epistemic language.
+\end{itemize}
+
+\section{Related Work}
+
+Financial NLP has been widely studied for sentiment analysis, stock prediction, and market forecasting. Financial PhraseBank introduced one of the most widely used financial sentiment datasets for NLP research (Malo et al., 2014). More recently, transformer-based architectures such as BERT and RoBERTa achieved strong performance on financial classification tasks due to contextual language understanding (Devlin et al., 2019).
+
+Epistemic and factuality detection have also been explored in NLP. FactBank introduced event factuality annotations to classify certainty and speculation in text (Sauri and Pustejovsky, 2009). Earlier systems relied on lexical hedging cues and rule-based systems to identify speculative language.
+
+LSTM architectures became popular because they model sequential dependencies and long-range context more effectively than traditional recurrent networks. Transformers later surpassed recurrent architectures using self-attention mechanisms capable of capturing contextual relationships between words.
+
+Multimodal learning has recently gained attention because textual meaning can be enriched through additional modalities such as metadata, structured features, or images. Late-fusion architectures combine independent representations before classification.
+
+This project combines these research directions by studying financial epistemic classification using sequential, contextual, and multimodal deep learning architectures.
+
+\section{Dataset}
+
+\subsection{Base Dataset}
+
+The experiments use the Twitter Financial News Sentiment dataset available through Hugging Face. The dataset contains approximately 9,540 financial news sentences collected from financial social media and news-related sources.
+
+Although originally designed for sentiment analysis, the dataset provides realistic financial language suitable for epistemic classification.
+
+\subsection{Weak Supervision Labeling}
+
+No large-scale financial epistemic dataset currently exists. Therefore, weak supervision was used to automatically generate labels through lexical epistemic cues.
+
+Examples of belief cues include:
+
+\begin{itemize}
+    \item believe
+    \item expect
+    \item analysts
+    \item forecast
+    \item predict
+\end{itemize}
+
+Examples of uncertainty cues include:
+
+\begin{itemize}
+    \item may
+    \item might
+    \item could
+    \item uncertain
+    \item risk
+\end{itemize}
+
+Sentences without belief or uncertainty cues were assigned the factual label.
+
+The final label distribution was:
+
+\begin{itemize}
+    \item Factual: 8,208
+    \item Uncertain: 927
+    \item Belief: 405
+\end{itemize}
+
+\subsection{Train, Validation, and Test Splits}
+
+The dataset was split into:
+
+\begin{itemize}
+    \item Training set: 6,868 samples
+    \item Validation set: 764 samples
+    \item Test set: 1,908 samples
+\end{itemize}
+
+Stratified splitting was used to preserve label distribution across all subsets.
+
+\section{Preprocessing}
+
+The following preprocessing steps were applied:
+
+\begin{itemize}
+    \item Lowercasing
+    \item Tokenization
+    \item Duplicate removal
+    \item Empty-text filtering
+    \item Vocabulary construction
+    \item Sequence padding
+\end{itemize}
+
+The maximum sequence length was fixed at 48 tokens.
+
+For the multimodal model, additional handcrafted epistemic features were extracted:
+
+\begin{itemize}
+    \item Belief cue frequency
+    \item Uncertainty cue frequency
+    \item Financial term frequency
+    \item Sentence length
+\end{itemize}
+
+These structured features were fused with transformer text embeddings.
+
+\section{Models}
+
+\subsection{LSTM Model}
+
+The LSTM model used:
+
+\begin{itemize}
+    \item Embedding dimension: 64
+    \item Bidirectional LSTM
+    \item Hidden size: 64
+    \item Dropout: 0.2
+\end{itemize}
+
+The LSTM processes text sequentially and captures temporal dependencies between words.
+
+\subsection{Transformer Model}
+
+The transformer model used a lightweight transformer encoder architecture with:
+
+\begin{itemize}
+    \item Embedding dimension: 64
+    \item 4 attention heads
+    \item 2 encoder layers
+    \item Feed-forward dimension: 128
+\end{itemize}
+
+The transformer uses self-attention to capture contextual meaning across the entire sentence.
+
+\subsection{Multimodal Late-Fusion Model}
+
+The multimodal model combined:
+
+\begin{itemize}
+    \item Transformer text encoder
+    \item Structured epistemic feature encoder
+\end{itemize}
+
+Text embeddings and handcrafted feature embeddings were concatenated before final classification.
+
+This architecture was designed to test whether explicit epistemic signals improve classification performance.
+
+\section{Training Setup}
+
+All experiments were trained using:
+
+\begin{itemize}
+    \item Epochs: 6
+    \item Batch size: 32
+    \item Learning rate: $2 \times 10^{-3}$
+    \item Optimizer: AdamW
+    \item Validation metric: Macro-F1
+\end{itemize}
+
+GPU acceleration was enabled using CUDA on Google Colab.
+
+The best model checkpoint was selected based on validation macro-F1.
+
+\section{Evaluation Metrics}
+
+The models were evaluated using:
+
+\begin{itemize}
+    \item Accuracy
+    \item Macro-F1
+\end{itemize}
+
+Macro-F1 was particularly important because the dataset is imbalanced and contains significantly more factual examples than belief or uncertain examples.
+
+\section{Results}
+
+\subsection{Overall Results}
+
+Table~\ref{tab:results} presents the final performance of all models.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Model & Accuracy & Macro-F1 \\
+\midrule
+LSTM & 0.9219 & 0.8215 \\
+Transformer & \textbf{0.9376} & \textbf{0.8349} \\
+Multimodal Late Fusion & 0.9298 & 0.8054 \\
+\bottomrule
+\end{tabular}
+\caption{Final model performance on the financial epistemic classification task.}
+\label{tab:results}
+\end{table}
+
+\subsection{LSTM Results}
+
+The LSTM achieved strong performance with 0.9219 accuracy and 0.8215 macro-F1. The model successfully captured sequential dependencies and contextual phrasing patterns in financial language.
+
+However, because the LSTM processes tokens sequentially, it was less effective than the transformer at modeling broader contextual relationships.
+
+\subsection{Transformer Results}
+
+The transformer achieved the strongest overall performance with 0.9376 accuracy and 0.8349 macro-F1.
+
+The transformer outperformed the LSTM because self-attention mechanisms capture long-range contextual dependencies more effectively. Financial epistemic language often depends on subtle contextual relationships, making transformer architectures particularly effective.
+
+\subsection{Multimodal Results}
+
+The multimodal late-fusion model achieved 0.9298 accuracy and 0.8054 macro-F1.
+
+Although it did not outperform the transformer, the model demonstrated that combining handcrafted epistemic features with contextual embeddings remains effective for financial epistemic classification.
+
+The lower performance may result from weakly supervised labels and limited handcrafted feature expressiveness.
+
+\section{Discussion}
+
+The experiments show that all three architectures successfully learned meaningful epistemic patterns from financial text.
+
+The transformer achieved the strongest performance overall, confirming that contextual self-attention models are highly effective for nuanced NLP classification tasks.
+
+The LSTM remained competitive despite being architecturally simpler. This demonstrates that sequential models still provide strong baselines for financial text classification.
+
+The multimodal late-fusion model did not outperform the transformer, but it still achieved strong results. This suggests that handcrafted epistemic features contain useful complementary information, although modern transformers already capture many of these linguistic patterns implicitly.
+
+One important limitation is the use of weak supervision for label generation. Since labels were automatically generated through lexical cues rather than manual annotation, some noise likely exists in the dataset.
+
+Nevertheless, the results demonstrate that financial epistemic classification is feasible at large scale using modern NLP methods.
+
+\section{Challenges}
+
+Several practical challenges were encountered during the project.
+
+First, no large publicly annotated financial epistemic dataset was available. Weak supervision therefore had to be used for large-scale label generation.
+
+Second, the dataset was heavily imbalanced, with factual statements dominating the corpus.
+
+Third, transformer training required GPU acceleration due to computational cost.
+
+Finally, multimodal fusion design required experimentation to balance handcrafted features with learned contextual representations.
+
+\section{Conclusion}
+
+This project studied financial epistemic classification using LSTM, transformer, and multimodal deep learning architectures.
+
+The experiments demonstrated that transformer-based models achieve the strongest overall performance for detecting factual, belief-based, and uncertain financial language.
+
+The transformer achieved 0.9376 accuracy and 0.8349 macro-F1, outperforming both the LSTM and multimodal late-fusion models.
+
+Overall, the results show that contextual language models are highly effective for financial epistemic NLP tasks and provide richer semantic understanding than traditional sentiment analysis systems.
+
+\section{Future Work}
+
+Future work could improve the project in several ways:
+
+\begin{itemize}
+    \item Manual annotation of financial epistemic labels
+    \item Larger transformer architectures such as FinBERT
+    \item Attention-based multimodal fusion
+    \item Explainability methods for epistemic reasoning
+    \item Cross-domain evaluation on financial reports and earnings calls
+\end{itemize}
+
+\section{GitHub Repository}
+
+The complete implementation, training scripts, and experiments are available in the project GitHub repository:
+
+\begin{quote}
+https://github.com/YOUR_USERNAME/YOUR_REPOSITORY
+\end{quote}
+
+Replace the link above with your actual repository URL.
+
+\bibliography{custom}
+
+\begin{thebibliography}{9}
+
+\bibitem{}
+Dogu Araci. 2019.
+\textit{FinBERT: Financial Sentiment Analysis with Pre-trained Language Models}.
+arXiv preprint arXiv:1908.10063.
+
+\bibitem{}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019.
+\textit{BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding}.
+NAACL-HLT.
+
+\bibitem{}
+Pekka Malo, Ankur Sinha, Pekka Korhonen, Jyrki Wallenius, and Pyry Takala. 2014.
+\textit{Good Debt or Bad Debt: Detecting Semantic Orientations in Economic Texts}.
+Journal of the Association for Information Science and Technology.
+
+\bibitem{}
+Roser Sauri and James Pustejovsky. 2009.
+\textit{FactBank: A Corpus Annotated with Event Factuality}.
+Language Resources and Evaluation.
+
+\end{thebibliography}
+
+\end{document}

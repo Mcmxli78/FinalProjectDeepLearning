@@ -1,0 +1,54 @@
+text,label,source
+The company reported revenue of 4.2 billion dollars for the quarter.,factual,financial_phrasebank_style
+Net income rose by 8 percent compared with the same period last year.,factual,financial_phrasebank_style
+The board approved the dividend increase after the annual meeting.,factual,financial_phrasebank_style
+The bank completed the acquisition on Monday according to the filing.,factual,financial_phrasebank_style
+Operating expenses declined during the first half of the year.,factual,financial_phrasebank_style
+The firm issued 10 million new shares in the public offering.,factual,financial_phrasebank_style
+The central bank kept interest rates unchanged at its latest meeting.,factual,financial_phrasebank_style
+The company closed three underperforming stores in March.,factual,financial_phrasebank_style
+Total assets exceeded total liabilities at the end of the fiscal year.,factual,financial_phrasebank_style
+The merger agreement was signed by both companies yesterday.,factual,financial_phrasebank_style
+The stock opened at 27 dollars and closed at 28 dollars.,factual,financial_phrasebank_style
+The annual report lists cash and equivalents of 900 million dollars.,factual,financial_phrasebank_style
+The lender recorded a provision for credit losses in the quarter.,factual,financial_phrasebank_style
+The retailer opened five new locations during the fiscal year.,factual,financial_phrasebank_style
+Auditors confirmed that the financial statements were prepared under IFRS.,factual,financial_phrasebank_style
+The company paid down 150 million dollars of long term debt.,factual,financial_phrasebank_style
+The earnings release was published before the market opened.,factual,financial_phrasebank_style
+The quarterly filing contains 82 pages of financial statements.,factual,financial_phrasebank_style
+The company may recover next quarter if demand improves.,uncertain,phase1_example
+Management warned that revenue could decline in the second half.,uncertain,financial_phrasebank_style
+The bank might face higher loan losses if unemployment rises.,uncertain,financial_phrasebank_style
+Future cash flow remains uncertain because of volatile commodity prices.,uncertain,financial_phrasebank_style
+The planned expansion could be delayed by regulatory approval.,uncertain,financial_phrasebank_style
+It is unclear whether the restructuring will reduce costs enough.,uncertain,factbank_style
+The issuer may need additional financing before the end of the year.,uncertain,financial_phrasebank_style
+Analysts said the outlook is uncertain after the earnings miss.,uncertain,financial_phrasebank_style
+The company risks losing market share if supply problems continue.,uncertain,financial_phrasebank_style
+The guidance suggests that margins might remain under pressure.,uncertain,financial_phrasebank_style
+There is a possibility that the bond rating will be downgraded.,uncertain,factbank_style
+The insurer could experience larger claims during the storm season.,uncertain,financial_phrasebank_style
+The new tax rule may reduce reported profit for exporters.,uncertain,financial_phrasebank_style
+The firm could benefit from a weaker local currency.,uncertain,financial_phrasebank_style
+The outlook depends on whether consumer spending stabilizes.,uncertain,factbank_style
+There is doubt about the timing of the asset sale.,uncertain,factbank_style
+The supplier might not deliver enough components for peak season.,uncertain,financial_phrasebank_style
+Analysts believe the stock is undervalued after the recent decline.,belief,phase1_example
+The chief executive expects demand to strengthen next year.,belief,financial_phrasebank_style
+Investors think the restructuring plan will improve profitability.,belief,financial_phrasebank_style
+The company believes its new product will increase market share.,belief,financial_phrasebank_style
+Several brokers expect the bank to outperform its regional peers.,belief,financial_phrasebank_style
+Management argues that the acquisition creates long term value.,belief,financial_phrasebank_style
+The analyst assumes that inflation will ease by the fourth quarter.,belief,factbank_style
+Traders hope the earnings report will restore confidence in the stock.,belief,financial_phrasebank_style
+The fund manager considers the shares attractive at current prices.,belief,financial_phrasebank_style
+Executives expect operating margins to improve after automation.,belief,financial_phrasebank_style
+The board believes the offer undervalues the company.,belief,financial_phrasebank_style
+Market participants think the central bank will pause rate hikes.,belief,financial_phrasebank_style
+Analysts believe the dividend is sustainable at current cash flow levels.,belief,financial_phrasebank_style
+Management expects synergies from the merger to exceed costs.,belief,financial_phrasebank_style
+The investment bank views the bond as fairly priced.,belief,financial_phrasebank_style
+Shareholders think the buyback will support earnings per share.,belief,financial_phrasebank_style
+The economist assumes credit growth will normalize next year.,belief,factbank_style
+Investors believe the company can defend its market position.,belief,financial_phrasebank_style

@@ -1,0 +1,26 @@
+{
+  "labels": [
+    "factual",
+    "belief",
+    "uncertain"
+  ],
+  "dataset_size": 9540,
+  "train_size": 6868,
+  "validation_size": 764,
+  "test_size": 1908,
+  "vocab_size": 17658,
+  "results": {
+    "lstm": {
+      "accuracy": 0.9219,
+      "macro_f1": 0.8215
+    },
+    "transformer": {
+      "accuracy": 0.9376,
+      "macro_f1": 0.8349
+    },
+    "multimodal_late_fusion": {
+      "accuracy": 0.9298,
+      "macro_f1": 0.8054
+    }
+  }
+}
